@@ -1,0 +1,14 @@
+# ASCII Motion Studio — Browser ASCII Art & Video Effects Editor
+
+> Turn images and video into animated, colorful ASCII art 100% locally in your browser using React 19, Vite, Web Workers, WebGL2 shaders, and WebCodecs. Zero uploads, zero external requests.
+
+- Live URL: https://tejapriyan-ascii-motion.vercel.app/
+- Repository: https://github.com/TejaPriyan/ascii-motion-studio
+- Author: Teja Priyan (https://github.com/TejaPriyan)
+
+## Core Capabilities
+- **Real-Time Conversion Pipeline**: Web Worker maps source pixels to typed-array `(r, g, b, glyph)` grids drawn via WebGL2 glyph atlas (with automatic 2D Canvas fallback).
+- **27 Effects & 12 Presets**: RGB split, chromatic aberration, neon glow, VHS, glitch, datamosh, matrix rain, typewriter reveal, wave/ripple distortion, digital fire, and cyberpunk terminal.
+- **9:16 Reels Mode**: 1080x1920 @ 30 fps vertical output with title, caption, `@username`, watermark, progress bar, and animated intro/outro.
+- **7 Real Export Formats**: Client-side MP4 (H.264 + AAC/Opus), WebM (VP9/VP8 + Opus), animated GIF (median-cut + LZW worker), PNG (with optional transparency), JPG, self-contained HTML, and plain TXT.
+- **Strict Privacy**: All media stays in memory; zero outbound network calls.

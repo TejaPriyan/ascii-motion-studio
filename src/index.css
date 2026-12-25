@@ -1,0 +1,331 @@
+@import "tailwindcss";
+@import "./styles/shell.css";
+@import "./styles/controls.css";
+@import "./styles/studio.css";
+@import "./styles/pages.css";
+
+/* ── fonts ──────────────────────────────────────────────────────────────── */
+/* Fira Sans for the interface, Anonymous Pro for numbers and anything that is
+   really ASCII. Both are SIL Open Font License; the licenses sit beside the files. */
+
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/FiraSans-400.woff') format('woff');
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/FiraSans-500.woff') format('woff');
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/FiraSans-700.woff') format('woff');
+}
+@font-face {
+  font-family: "Anonymous Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/AnonymousPro-400.woff') format('woff');
+}
+@font-face {
+  font-family: "Anonymous Pro";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/AnonymousPro-700.woff') format('woff');
+}
+
+/* ── tokens ─────────────────────────────────────────────────────────────── */
+/* Dark is the studio's own look. Light is chosen with the theme switch, or
+   by a page that hosts the app and sets data-theme on the root element.
+   The preview stage keeps the dark tokens in both themes. */
+
+:root,
+.stage-body {
+  color-scheme: dark;
+
+  --bg: #07080a;
+  --panel: #0f1013;
+  --panel-2: #16181d;
+  --panel-3: #1e2027;
+  --panel-4: #282b34;
+  --line: #25272f;
+  --line-strong: #353845;
+
+  --text: #edeef2;
+  --muted: #969ba8;
+  --faint: #7d8393;
+
+  --red: #ff4058;
+  --violet: #8f6bff;
+  --cyan: #2fd3f0;
+  --violet-ink: #aa90ff;
+  --on-violet: #0b0b12;
+  --violet-wash: color-mix(in srgb, #8f6bff 16%, transparent);
+  --violet-line: color-mix(in srgb, #8f6bff 60%, transparent);
+
+  --danger-ink: #ff8696;
+  --warn-ink: #ffc65a;
+  --ok-ink: #4be3a0;
+
+  --focus: #2fd3f0;
+  --scrim: rgba(3, 4, 6, 0.68);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  --glow: rgba(143, 107, 255, 0.32);
+
+  /* The preview stage is black in both themes, so the art is judged on black. */
+  --stage: #000;
+
+  /* The one gradient: the three channels of the logo. */
+  --grad-a: #ff4058;
+  --grad-b: #8f6bff;
+  --grad-c: #2fd3f0;
+  --on-grad: #0b0b12;
+
+  --font-ui: "Fira Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Anonymous Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --nav-h: 52px;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #ecedf0;
+  --panel: #ffffff;
+  --panel-2: #f4f5f7;
+  --panel-3: #e9eaef;
+  --panel-4: #dcdee5;
+  --line: #dddfe5;
+  --line-strong: #c5c8d1;
+
+  --text: #15161b;
+  --muted: #565b68;
+  --faint: #666c7a;
+
+  --red: #d9203a;
+  --violet: #6a45e8;
+  --cyan: #07869f;
+  --violet-ink: #5a34d6;
+  --on-violet: #ffffff;
+  --violet-wash: color-mix(in srgb, #6a45e8 12%, transparent);
+  --violet-line: color-mix(in srgb, #6a45e8 55%, transparent);
+
+  --danger-ink: #c1162e;
+  --warn-ink: #8f5200;
+  --ok-ink: #0d7a49;
+
+  --focus: #6a45e8;
+  --scrim: rgba(20, 22, 30, 0.45);
+  --shadow: 0 24px 60px rgba(20, 22, 40, 0.22);
+  --glow: rgba(106, 69, 232, 0.2);
+}
+
+/* ── base ───────────────────────────────────────────────────────────────── */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--violet) 45%, transparent);
+}
+
+button,
+select,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Programmatic focus on a whole region should not draw a ring around it. */
+main:focus,
+main:focus-visible {
+  outline: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ── motion ─────────────────────────────────────────────────────────────── */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 5px transparent;
+    opacity: 0.75;
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+/* The brief tear the preview plays when a preset is applied. */
+@keyframes glitch {
+  0% {
+    transform: translate(0, 0);
+    filter: none;
+    clip-path: inset(0 0 0 0);
+  }
+  14% {
+    transform: translate(-1.6%, 0);
+    filter: hue-rotate(40deg) saturate(1.8);
+    clip-path: inset(12% 0 62% 0);
+  }
+  28% {
+    transform: translate(1.4%, 0);
+    filter: hue-rotate(-50deg) saturate(2);
+    clip-path: inset(58% 0 14% 0);
+  }
+  42% {
+    transform: translate(-0.8%, 0.4%);
+    filter: contrast(1.4) brightness(1.2);
+    clip-path: inset(30% 0 40% 0);
+  }
+  58% {
+    transform: translate(1%, 0);
+    filter: hue-rotate(90deg);
+    clip-path: inset(0 0 0 0);
+  }
+  74% {
+    transform: translate(-0.4%, 0);
+    filter: saturate(1.5);
+  }
+  100% {
+    transform: translate(0, 0);
+    filter: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* A spinner still has to read as "working", so it keeps turning, slowly. */
+  .spin {
+    animation-duration: 2.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

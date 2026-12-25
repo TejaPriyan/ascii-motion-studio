@@ -1,0 +1,441 @@
+/* The frame around every page: navigation, toasts, dialogs and loading states. */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.app-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* The studio fills the window and manages its own scrolling. */
+.app-main[data-route="studio"] {
+  display: flex;
+  overflow: hidden;
+}
+
+.page {
+  min-height: 100%;
+  animation: page-in 0.28s ease both;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  transform: translateY(-160%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ── navigation ─────────────────────────────────────────────────────────── */
+
+.nav {
+  position: relative;
+  z-index: 20;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: var(--nav-h);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  border-radius: 8px;
+}
+.brand-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* An @ printed three times, a little out of register: red, violet and cyan. */
+.logo-mark {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 8px;
+  background: #07080a;
+  border: 1px solid var(--line-strong);
+}
+.logo-mark svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  mix-blend-mode: screen;
+}
+.logo-r {
+  color: #ff4058;
+  transform: translate(calc(-50% - 1.6px), calc(-50% + 0.4px));
+}
+.logo-v {
+  color: #8f6bff;
+  transform: translate(calc(-50% + 0.2px), calc(-50% - 1.2px));
+}
+.logo-c {
+  color: #2fd3f0;
+  transform: translate(calc(-50% + 1.8px), calc(-50% + 0.8px));
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+.nav-link:hover {
+  color: var(--text);
+  background: var(--panel-2);
+}
+.nav-link[aria-current="page"] {
+  color: var(--text);
+  background: var(--panel-3);
+}
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -9px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--violet);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.local-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 13px 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.local-pill:hover {
+  color: var(--text);
+  border-color: var(--cyan);
+}
+.pill-icon {
+  display: none;
+}
+
+.live-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+.live-dot[data-on],
+.local-pill .live-dot {
+  background: var(--cyan);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--cyan) 55%, transparent);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+/* ── toasts ─────────────────────────────────────────────────────────────── */
+
+.toasts {
+  position: fixed;
+  z-index: 90;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(460px, calc(100% - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.toast {
+  --accent: var(--cyan);
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 8px 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-3);
+  box-shadow:
+    inset 3px 0 0 var(--accent),
+    var(--shadow);
+  pointer-events: auto;
+  animation: toast-in 0.22s ease both;
+}
+.toast[data-kind="success"] {
+  --accent: var(--ok-ink);
+}
+.toast[data-kind="error"] {
+  --accent: var(--danger-ink);
+}
+.toast > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent);
+}
+.toast p {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* ── dialogs ────────────────────────────────────────────────────────────── */
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--scrim);
+  backdrop-filter: blur(6px);
+  animation: fade-in 0.16s ease both;
+}
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 520px);
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  animation: pop-in 0.2s ease both;
+}
+.dialog[data-wide] {
+  width: min(100%, 780px);
+}
+.dialog:focus {
+  outline: none;
+}
+.dialog-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 14px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.dialog-head h2 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+  padding: 22px;
+  overflow-y: auto;
+}
+.dialog-foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+/* ── loading and failure ────────────────────────────────────────────────── */
+
+.page-skeleton {
+  display: grid;
+  gap: 14px;
+  max-width: 880px;
+  margin: 56px auto;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+.skeleton {
+  display: block;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--panel-2) 30%, var(--panel-3) 50%, var(--panel-2) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skeleton-title {
+  width: min(420px, 70%);
+  height: 38px;
+  border-radius: 10px;
+}
+.skeleton-short {
+  width: 55%;
+}
+
+.crash {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 520px;
+  margin: 12vh auto 0;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+.crash h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.crash p {
+  color: var(--muted);
+}
+
+/* ── small screens ──────────────────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .nav {
+    gap: 12px;
+  }
+  .nav-label {
+    display: none;
+  }
+  .nav-link {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .nav-link[aria-current="page"]::after {
+    left: 8px;
+    right: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .brand-name {
+    display: none;
+  }
+  .pill-text {
+    display: none;
+  }
+  .pill-icon {
+    display: block;
+  }
+  .local-pill {
+    padding: 0 10px;
+  }
+  .nav-right {
+    gap: 6px;
+  }
+  .export-label {
+    display: none;
+  }
+  .export-btn {
+    width: 38px;
+    padding: 0;
+  }
+  /* While an export runs or waits, the button keeps saying so on a narrow screen. */
+  .export-btn[data-state] {
+    width: auto;
+    padding: 0 12px;
+  }
+  .export-btn[data-state] .export-label {
+    display: inline;
+  }
+  .dialog-body {
+    padding: 18px 16px;
+  }
+  .dialog-foot {
+    padding: 12px 16px;
+  }
+  .dialog-head {
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 430px) {
+  .nav {
+    gap: 6px;
+  }
+  .nav-link {
+    width: 34px;
+  }
+}
+
+/* The Export button doubles as the place to check on a running export. */
+.export-btn {
+  position: relative;
+  overflow: hidden;
+}
+.export-btn[data-state="running"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: var(--progress, 0%);
+  background: var(--on-grad);
+  opacity: 0.55;
+  transition: width 0.2s linear;
+}

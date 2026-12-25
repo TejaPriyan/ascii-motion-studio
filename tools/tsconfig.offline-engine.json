@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "types": [] },
+  "include": ["offline-types/vite-client.d.ts", "../src/engine", "../src/utils", "../src/workers", "../src/types", "../src/presets"]
+}

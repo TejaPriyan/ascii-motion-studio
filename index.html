@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07080a" />
+    <title>ASCII Motion Studio · Browser ASCII Art &amp; Video Effects Editor</title>
+    <meta
+      name="description"
+      content="Turn photos and video into animated, colorful ASCII art with 27 WebGL2 and grid effects, 12 presets, 9:16 Reels mode, and local MP4, WebM, GIF, PNG, HTML, and TXT export. 100% browser-local."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://tejapriyan-ascii-motion.vercel.app/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2307080a'/%3E%3Ctext x='11' y='17' font-family='monospace' font-weight='700' font-size='15' text-anchor='middle' fill='%2322d3ee'%3E@%3C/text%3E%3Ctext x='13' y='17' font-family='monospace' font-weight='700' font-size='15' text-anchor='middle' fill='%23ff4058' style='mix-blend-mode:screen'%3E@%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tejapriyan-ascii-motion.vercel.app/" />
+    <meta property="og:site_name" content="ASCII Motion Studio" />
+    <meta property="og:title" content="ASCII Motion Studio · Browser ASCII Art &amp; Video Effects Editor" />
+    <meta
+      property="og:description"
+      content="Real-time WebGL2 & Web Worker ASCII art studio for images and video. 27 animated effects, 12 presets, 9:16 Reels mode, and local MP4/WebM/GIF/PNG/HTML/TXT export."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ASCII Motion Studio · Animated ASCII Art Generator" />
+    <meta
+      name="twitter:description"
+      content="Convert photos and videos into animated, colorful ASCII art locally in your browser with 27 effects and MP4/WebM/GIF export."
+    />
+
+    <!-- Structured Data (SEO + GEO + AEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "ASCII Motion Studio",
+            "url": "https://tejapriyan-ascii-motion.vercel.app/",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Web Browser",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "description": "100% browser-local studio that converts photos and videos into animated, colorful ASCII art using Web Workers, WebGL2 shaders, and WebCodecs MP4/WebM/GIF export.",
+            "author": {
+              "@type": "Person",
+              "name": "Teja Priyan",
+              "url": "https://github.com/TejaPriyan"
+            },
+            "featureList": [
+              "27 real-time RGB, digital glitch, motion, and artistic ASCII effects",
+              "12 live-previewed presets plus custom preset saving",
+              "9:16 Reels mode with animated intro, outro, captions, and progress bar",
+              "Client-side MP4, WebM, GIF, PNG, JPG, HTML, and TXT export",
+              "Zero server uploads and zero external network requests"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are my photos or videos uploaded to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. ASCII conversion, WebGL2 shaders, Web Worker glyph mapping, and MP4/WebM/GIF encoding run 100% locally in your browser with zero external requests."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which export formats does ASCII Motion Studio support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can export MP4 (H.264), WebM (VP9/VP8 + Opus), animated GIF (median-cut palette and LZW), PNG (including transparent background), JPG, standalone colored HTML, and plain TXT."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What effects and color modes are included?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The studio includes 27 effects across RGB, digital, motion, and artistic groups—including Matrix rain, VHS distortion, RGB split, datamosh, scanlines, and cyberpunk terminal—plus custom palettes and character ramps."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it support vertical 9:16 Reels and Shorts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Reels mode outputs 1080x1920 at 30 fps with customizable title, caption, username handle, watermark, progress bar, and animated intro and outro."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width:680px;margin:3rem auto;padding:1.5rem;font-family:monospace;color:#f3f4f6;background:#07080a">
+        <h1>ASCII Motion Studio</h1>
+        <p>Turn photos and video into animated, colorful ASCII art directly in your browser with 27 effects, 12 presets, 9:16 Reels mode, and local MP4, WebM, GIF, PNG, JPG, HTML, and TXT export. Enable JavaScript to launch the studio.</p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

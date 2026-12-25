@@ -1,0 +1,9 @@
+{
+  "name": "ASCII Motion Studio",
+  "short_name": "ASCII Motion",
+  "description": "Turn photos and video into animated, colorful ASCII art locally in your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07080a",
+  "theme_color": "#07080a"
+}
